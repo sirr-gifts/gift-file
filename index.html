@@ -357,10 +357,10 @@ button,input{font:inherit;color:inherit}
     });
   });
 
-  if (DEMO_PW) {
-    var hint = document.getElementById('demopw');
-    if (hint) hint.textContent = DEMO_PW;
-  }
+  // الهدية بتفتح على طول: مفيش قفل ومفيش كلمة سر
+  gate.style.display = 'none';
+  input.value = DEMO_PW;
+  openWith(DEMO_PW).then(function(d){ mount(d); }).catch(function(){ gate.style.display = ''; });
 })();
 
 </script>
